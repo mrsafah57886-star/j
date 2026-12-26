@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07101c">
+  <title>NEON TAG</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div id="game">
+    <video id="camera" autoplay playsinline muted aria-hidden="true"></video>
+    <div id="fallback" aria-hidden="true"><div class="grid"></div></div>
+    <canvas id="arena" aria-label="ساحة اللعب"></canvas>
+    <div id="dragArea" aria-label="اسحب لتغيير اتجاه التصويب"></div>
+    <div id="damageFlash" aria-hidden="true"></div>
+
+    <div id="crosshair" aria-hidden="true">
+      <span class="cross-x"></span>
+      <span class="cross-y"></span>
+      <span class="cross-dot"></span>
+    </div>
+
+    <header id="topHud" class="hud hidden">
+      <div class="topline">
+        <span id="roomLabel">تدريب فردي</span>
+        <span id="modeLabel">Classic</span>
+        <span id="timerLabel">01:30</span>
+      </div>
+
+      <div class="bars">
+        <div class="bar-label">الصحة <span id="healthText">100</span></div>
+        <div class="bar"><i id="healthFill"></i></div>
+        <div class="bar-label">الدرع <span id="shieldText">غير مفعّل</span></div>
+        <div class="bar shield"><i id="shieldFill"></i></div>
+      </div>
+
+      <div class="stats">
+        <span>النقاط: <b id="scoreText">0</b></span>
+        <span>الإصابات: <b id="hitsText">0</b></span>
+        <span id="statusText">جاهز</span>
+      </div>
+
+      <canvas id="radar" width="110" height="110" aria-label="الرادار"></canvas>
+    </header>
+
+    <div id="callout" class="hidden" role="status" aria-live="polite"></div>
+    <div id="notice" class="hidden" role="status" aria-live="polite"></div>
+
+    <div id="utility" class="hud hidden">
+      <button id="nightBtn" type="button">رؤية ليلية: إيقاف</button>
+      <button id="gyroBtn" type="button">تفعيل الجيروسكوب</button>
+      <button id="centerBtn" type="button">معايرة</button>
+      <label>
+        الحساسية
+        <input id="sensitivity" type="range" min="0.4" max="2" step="0.1" value="1">
+      </label>
+    </div>
+
+    <div id="bottomHud" class="hud hidden">
+      <div class="weapons" role="group" aria-label="الأسلحة">
+        <button class="weapon selected" data-weapon="rapid" type="button">
+          ⚡ Rapid <small>20</small>
+        </button>
+        <button class="weapon" data-weapon="rail" type="button">
+          ✦ Railgun <small>4</small>
+        </button>
+        <button class="weapon" data-weapon="scatter" type="button">
+          ≋ Scatter <small>6</small>
+        </button>
+      </div>
+
+      <div class="action-row">
+        <button id="shieldBtn" class="ability" type="button">
+          درع <small>جاهز</small>
+        </button>
+        <button id="empBtn" class="ability" type="button">
+          EMP <small>جاهز</small>
+        </button>
+
+        <div class="fire-wrap">
+          <span id="ammoText">20 / 20</span>
+          <button id="fireBtn" type="button">إطلاق</button>
+          <button id="reloadBtn" type="button">تعبئة</button>
+        </div>
+      </div>
+    </div>
+
+    <main id="menu" class="panel">
+      <h1>NEON <em>TAG</em></h1>
+      <p>ليزر تاغ بكاميرا الهاتف أو بساحة محاكاة نيون.</p>
+
+      <label for="modeSelect">طور اللعب</label>
+      <select id="modeSelect">
+        <option value="classic">Classic</option>
+        <option value="oneShot">One-Shot / Elimination</option>
+        <option value="juggernaut">Juggernaut</option>
+        <option value="capture">Base Capture</option>
+      </select>
+
+      <button id="soloBtn" class="primary" type="button">ابدأ التدريب الفردي</button>
+
+      <div class="divider">أو العب مع أصدقائك</div>
+
+      <button id="createBtn" type="button">أنشئ غرفة جماعية</button>
+
+      <div class="join">
+        <input
+          id="roomInput"
+          inputmode="numeric"
+          maxlength="4"
+          pattern="[0-9]{4}"
+          placeholder="رمز من 4 أرقام"
+          aria-label="رمز الغرفة"
+        >
+        <button id="joinBtn" type="button">انضم</button>
+      </div>
+
+      <p id="menuMessage" class="message" role="status" aria-live="polite">
+        الكاميرا تحتاج إلى HTTPS أو localhost.
+      </p>
+    </main>
+
+    <section id="result" class="panel hidden" aria-labelledby="resultTitle">
+      <h2 id="resultTitle">انتهت الجولة</h2>
+      <p id="resultReason"></p>
+
+      <div class="result-grid">
+        <span>النقاط <b id="finalScore">0</b></span>
+        <span>الدقة <b id="finalAccuracy">0%</b></span>
+        <span>الإصابات <b id="finalHits">0</b></span>
+      </div>
+
+      <button id="againBtn" class="primary" type="button">إعادة اللعب</button>
+      <button id="homeBtn" type="button">القائمة الرئيسية</button>
+    </section>
+  </div>
+</body>
+</html>
